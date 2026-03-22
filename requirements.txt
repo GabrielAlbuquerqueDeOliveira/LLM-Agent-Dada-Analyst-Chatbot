@@ -1,0 +1,10 @@
+duckdb
+pandas
+openai
+python-dotenv
+streamlit
+boto3
+pytest
+
+## Install the required packages using pip
+## pip install -r requirements.txtdi
