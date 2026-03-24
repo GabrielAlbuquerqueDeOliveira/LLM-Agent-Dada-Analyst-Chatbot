@@ -48,6 +48,18 @@ def init_system():
     con = db.get_connection()
     loader = DatasetLoader(con)
     loader.register_csv("data", "src/data/data.csv")
+
+    # 1. Authenticate with AWS S3
+    loader.setup_s3_credentials()
+    
+    # 2. Define the S3 URI (Change 'your-bucket-name' to your actual bucket)
+    s3_file_path = "s3://llm-data-analyst-datasets/data.csv"
+    
+    # 3. Register the dataset (It uses the same function, but now with an S3 link!)
+    loader.register_csv("data", s3_file_path)
+    
+    # IF you decide to use Parquet in the future, you would simply do:
+    # loader.register_parquet("data", "s3://your-bucket-name/data.parquet")
     return Orchestrator(con)
 
 orchestrator = init_system()

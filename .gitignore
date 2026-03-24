@@ -1,0 +1,14 @@
+# Ambientes virtuais
+.venv/
+venv/
+
+# Variáveis de ambiente e senhas
+.env
+
+# Arquivos de cache do Python
+__pycache__/
+*.pyc
+
+# Banco de dados local (opcional, mas recomendado para não subir dados sensíveis)
+*.db
+*.duckdb
